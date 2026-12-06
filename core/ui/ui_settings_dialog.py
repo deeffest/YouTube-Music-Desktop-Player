@@ -26,7 +26,9 @@ class Ui_SettingsDialog(object):
         self.verticalLayout = QtWidgets.QVBoxLayout(self.frame)
         self.verticalLayout.setObjectName("verticalLayout")
         self.tabWidget = QtWidgets.QTabWidget(self.frame)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.tabWidget.sizePolicy().hasHeightForWidth())
@@ -69,7 +71,9 @@ class Ui_SettingsDialog(object):
         self.label.setObjectName("label")
         self.horizontalLayout_3.addWidget(self.label)
         self.comboBox_2 = QtWidgets.QComboBox(self.groupBox_8)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.comboBox_2.sizePolicy().hasHeightForWidth())
@@ -103,7 +107,9 @@ class Ui_SettingsDialog(object):
         self.checkBox_13.setObjectName("checkBox_13")
         self.verticalLayout_14.addWidget(self.checkBox_13)
         self.verticalLayout_2.addWidget(self.groupBox_10)
-        spacerItem = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
+        spacerItem = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding
+        )
         self.verticalLayout_2.addItem(spacerItem)
         self.tabWidget.addTab(self.tab, "")
         self.tab_2 = QtWidgets.QWidget()
@@ -133,7 +139,9 @@ class Ui_SettingsDialog(object):
         self.label_2.setObjectName("label_2")
         self.horizontalLayout.addWidget(self.label_2)
         self.comboBox = QtWidgets.QComboBox(self.groupBox_4)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.comboBox.sizePolicy().hasHeightForWidth())
@@ -161,9 +169,13 @@ class Ui_SettingsDialog(object):
         self.pushButton_4.setObjectName("pushButton_4")
         self.verticalLayout_7.addWidget(self.pushButton_4)
         self.verticalLayout_4.addWidget(self.groupBox_5)
-        spacerItem1 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
+        spacerItem1 = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding
+        )
         self.verticalLayout_4.addItem(spacerItem1)
-        spacerItem2 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        spacerItem2 = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed
+        )
         self.verticalLayout_4.addItem(spacerItem2)
         self.tabWidget.addTab(self.tab_2, "")
         self.tab_3 = QtWidgets.QWidget()
@@ -182,7 +194,9 @@ class Ui_SettingsDialog(object):
         self.label_3.setObjectName("label_3")
         self.horizontalLayout_4.addWidget(self.label_3)
         self.comboBox_3 = QtWidgets.QComboBox(self.groupBox_3)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Fixed
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.comboBox_3.sizePolicy().hasHeightForWidth())
@@ -249,9 +263,13 @@ class Ui_SettingsDialog(object):
         self.pushButton_3.setObjectName("pushButton_3")
         self.verticalLayout_10.addWidget(self.pushButton_3)
         self.verticalLayout_5.addWidget(self.groupBox_7)
-        spacerItem3 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
+        spacerItem3 = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding
+        )
         self.verticalLayout_5.addItem(spacerItem3)
-        spacerItem4 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        spacerItem4 = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed
+        )
         self.verticalLayout_5.addItem(spacerItem4)
         self.tabWidget.addTab(self.tab_3, "")
         self.tab_4 = QtWidgets.QWidget()
@@ -289,7 +307,9 @@ class Ui_SettingsDialog(object):
         self.horizontalSlider.setObjectName("horizontalSlider")
         self.horizontalLayout_6.addWidget(self.horizontalSlider)
         self.label_6 = QtWidgets.QLabel(self.groupBox_12)
-        self.label_6.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.label_6.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.label_6.setObjectName("label_6")
         self.horizontalLayout_6.addWidget(self.label_6)
         self.verticalLayout_17.addLayout(self.horizontalLayout_6)
@@ -315,12 +335,16 @@ class Ui_SettingsDialog(object):
         self.horizontalSlider_2.setObjectName("horizontalSlider_2")
         self.horizontalLayout_8.addWidget(self.horizontalSlider_2)
         self.label_8 = QtWidgets.QLabel(self.groupBox_11)
-        self.label_8.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.label_8.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.label_8.setObjectName("label_8")
         self.horizontalLayout_8.addWidget(self.label_8)
         self.verticalLayout_16.addLayout(self.horizontalLayout_8)
         self.verticalLayout_18.addWidget(self.groupBox_11)
-        spacerItem5 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
+        spacerItem5 = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding
+        )
         self.verticalLayout_18.addItem(spacerItem5)
         self.tabWidget.addTab(self.tab_4, "")
         self.tab_5 = QtWidgets.QWidget()
@@ -354,12 +378,19 @@ class Ui_SettingsDialog(object):
         self.horizontalLayout_7.addWidget(self.pushButton_6)
         self.verticalLayout_15.addLayout(self.horizontalLayout_7)
         self.verticalLayout_13.addWidget(self.groupBox_9)
-        spacerItem6 = QtWidgets.QSpacerItem(20, 321, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
+        spacerItem6 = QtWidgets.QSpacerItem(
+            20,
+            321,
+            QtWidgets.QSizePolicy.Minimum,
+            QtWidgets.QSizePolicy.MinimumExpanding,
+        )
         self.verticalLayout_13.addItem(spacerItem6)
         self.tabWidget.addTab(self.tab_5, "")
         self.verticalLayout.addWidget(self.tabWidget)
         self.buttonBox = QtWidgets.QDialogButtonBox(self.frame)
-        self.buttonBox.setStandardButtons(QtWidgets.QDialogButtonBox.Close|QtWidgets.QDialogButtonBox.Save)
+        self.buttonBox.setStandardButtons(
+            QtWidgets.QDialogButtonBox.Close | QtWidgets.QDialogButtonBox.Save
+        )
         self.buttonBox.setObjectName("buttonBox")
         self.verticalLayout.addWidget(self.buttonBox)
         self.horizontalLayout_2.addWidget(self.frame)
@@ -372,8 +403,10 @@ class Ui_SettingsDialog(object):
         _translate = QtCore.QCoreApplication.translate
         SettingsDialog.setWindowTitle(_translate("SettingsDialog", "Settings"))
         self.groupBox.setTitle(_translate("SettingsDialog", "Startup"))
-        self.checkBox.setText(_translate("SettingsDialog", "Restore window geometry"))
-        self.checkBox_2.setText(_translate("SettingsDialog", "Restore last URL"))
+        self.checkBox.setText(_translate("SettingsDialog", "Restore window state"))
+        self.checkBox_2.setText(
+            _translate("SettingsDialog", "Restore the last song played")
+        )
         self.checkBox_3.setText(_translate("SettingsDialog", "Restore zoom factor"))
         self.groupBox_8.setTitle(_translate("SettingsDialog", "Appearance"))
         self.checkBox_7.setText(_translate("SettingsDialog", "Light theme"))
@@ -382,29 +415,61 @@ class Ui_SettingsDialog(object):
         self.comboBox_2.setItemText(1, _translate("SettingsDialog", "Dark"))
         self.comboBox_2.setItemText(2, _translate("SettingsDialog", "Light"))
         self.groupBox_10.setTitle(_translate("SettingsDialog", "Features"))
-        self.checkBox_14.setText(_translate("SettingsDialog", "Windows taskbar integration"))
+        self.checkBox_14.setText(
+            _translate("SettingsDialog", "Windows taskbar integration")
+        )
         self.checkBox_10.setText(_translate("SettingsDialog", "System tray icon"))
         self.checkBox_11.setText(_translate("SettingsDialog", "Discord Rich Presence"))
-        self.checkBox_13.setToolTip(_translate("SettingsDialog", "<html><head/><body><p>• Ctrl + Shift + Space: Play/Pause.<br/>• Ctrl + Shift + Left: Previous.<br/>• Ctrl + Shift + Right: Next.<br/>• Ctrl + Shift + Up: Volume up.<br/>• Ctrl + Shift + Down: Volume down.</p><p><span style=\" font-style:italic;\">It may not work on Wayland.</span></p></body></html>"))
-        self.checkBox_13.setText(_translate("SettingsDialog", "Global playback hotkeys"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), _translate("SettingsDialog", "General"))
+        self.checkBox_13.setToolTip(
+            _translate(
+                "SettingsDialog",
+                '<html><head/><body><p>• Ctrl + Shift + Space: Play/Pause.<br/>• Ctrl + Shift + Left: Previous.<br/>• Ctrl + Shift + Right: Next.<br/>• Ctrl + Shift + Up: Volume up.<br/>• Ctrl + Shift + Down: Volume down.</p><p><span style=" font-style:italic;">It may not work on Wayland.</span></p></body></html>',
+            )
+        )
+        self.checkBox_13.setText(
+            _translate("SettingsDialog", "Global playback hotkeys*")
+        )
+        self.tabWidget.setTabText(
+            self.tabWidget.indexOf(self.tab), _translate("SettingsDialog", "General")
+        )
         self.groupBox_2.setTitle(_translate("SettingsDialog", "Features"))
-        self.checkBox_8.setText(_translate("SettingsDialog", "Full-screen mode support"))
-        self.checkBox_9.setText(_translate("SettingsDialog", "Animated scrolling support"))
+        self.checkBox_8.setText(
+            _translate("SettingsDialog", "Full-screen mode support")
+        )
+        self.checkBox_9.setText(
+            _translate("SettingsDialog", "Animated scrolling support")
+        )
         self.groupBox_4.setTitle(_translate("SettingsDialog", "Rendering"))
-        self.label_2.setText(_translate("SettingsDialog", "OpenGL backend"))
-        self.comboBox.setToolTip(_translate("SettingsDialog", "<html><head/><body><p>• Auto: Automatic selection based on system.<br/>• Desktop: Native OpenGL implementation.<br/>• ANGLE: OpenGL over Direct3D.<br/>• Software: Software-based rendering.</p><p><span style=\" font-style:italic;\">ANGLE is recommended for Windows systems with graphics acceleration.</span></p></body></html>"))
+        self.label_2.setToolTip(
+            _translate(
+                "SettingsDialog",
+                '<html><head/><body><p>• Auto: Automatic selection based on system.<br/>• Desktop: Native OpenGL implementation.<br/>• ANGLE: OpenGL over Direct3D.<br/>• Software: Software-based rendering.</p><p><span style=" font-style:italic;">ANGLE is recommended for Windows systems with graphics acceleration.</span></p></body></html>',
+            )
+        )
+        self.label_2.setText(_translate("SettingsDialog", "OpenGL backend*"))
         self.comboBox.setItemText(0, _translate("SettingsDialog", "Auto"))
         self.comboBox.setItemText(1, _translate("SettingsDialog", "Desktop"))
         self.comboBox.setItemText(2, _translate("SettingsDialog", "ANGLE"))
         self.comboBox.setItemText(3, _translate("SettingsDialog", "Software"))
         self.groupBox_5.setTitle(_translate("SettingsDialog", "Cookies"))
-        self.checkBox_15.setText(_translate("SettingsDialog", "Do not save cookies to disk"))
-        self.pushButton_4.setText(_translate("SettingsDialog", "Delete all saved cookies"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("SettingsDialog", "Web engine"))
+        self.checkBox_15.setText(
+            _translate("SettingsDialog", "Do not save cookies to disk")
+        )
+        self.pushButton_4.setText(
+            _translate("SettingsDialog", "Delete all saved cookies")
+        )
+        self.tabWidget.setTabText(
+            self.tabWidget.indexOf(self.tab_2),
+            _translate("SettingsDialog", "Web engine"),
+        )
         self.groupBox_3.setTitle(_translate("SettingsDialog", "yt-dlp"))
-        self.label_3.setText(_translate("SettingsDialog", "Format"))
-        self.comboBox_3.setToolTip(_translate("SettingsDialog", "All of these formats are provided by YouTube itself, so the audio is not transcoded."))
+        self.label_3.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "All of these formats are provided by YouTube itself, so the audio is not transcoded.",
+            )
+        )
+        self.label_3.setText(_translate("SettingsDialog", "Format*"))
         self.comboBox_3.setItemText(0, _translate("SettingsDialog", "Opus"))
         self.comboBox_3.setItemText(1, _translate("SettingsDialog", "M4A"))
         self.comboBox_3.setItemText(2, _translate("SettingsDialog", "MP4"))
@@ -412,44 +477,110 @@ class Ui_SettingsDialog(object):
         self.checkBox_4.setText(_translate("SettingsDialog", "Use cookies"))
         self.checkBox_6.setText(_translate("SettingsDialog", "Auto update"))
         self.checkBox_17.setText(_translate("SettingsDialog", "Embed metadata"))
-        self.checkBox_16.setToolTip(_translate("SettingsDialog", "The system\'s yt-dlp will be used, if available.\n"
-"Make sure that the version of yt-dlp installed is 2025.11.12 or later."))
-        self.checkBox_16.setText(_translate("SettingsDialog", "Prefer system yt-dlp"))
-        self.pushButton.setToolTip(_translate("SettingsDialog", "This will not remove the system version of yt-dlp - only the built-in version."))
-        self.pushButton.setText(_translate("SettingsDialog", "Remove from device"))
+        self.checkBox_16.setToolTip(
+            _translate(
+                "SettingsDialog", "The system's yt-dlp will be used, if available."
+            )
+        )
+        self.checkBox_16.setText(_translate("SettingsDialog", "Prefer system yt-dlp*"))
+        self.pushButton.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "This will not remove the system version of yt-dlp - only the built-in version.",
+            )
+        )
+        self.pushButton.setText(_translate("SettingsDialog", "Remove from device*"))
         self.groupBox_6.setTitle(_translate("SettingsDialog", "FFmpeg"))
-        self.checkBox_5.setToolTip(_translate("SettingsDialog", "The system\'s FFmpeg will be used, if available.\n"
-"If you encounter errors, make sure that yt-dlp is compatible with your version of FFmpeg."))
-        self.checkBox_5.setText(_translate("SettingsDialog", "Prefer system FFmpeg"))
-        self.pushButton_2.setToolTip(_translate("SettingsDialog", "This will not remove the system version of FFmpeg - only the built-in version."))
-        self.pushButton_2.setText(_translate("SettingsDialog", "Remove from device"))
+        self.checkBox_5.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "The system's FFmpeg will be used, if available.\n"
+                "If you encounter errors, make sure that yt-dlp is compatible with your version of FFmpeg.",
+            )
+        )
+        self.checkBox_5.setText(_translate("SettingsDialog", "Prefer system FFmpeg*"))
+        self.pushButton_2.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "This will not remove the system version of FFmpeg - only the built-in version.",
+            )
+        )
+        self.pushButton_2.setText(_translate("SettingsDialog", "Remove from device*"))
         self.groupBox_7.setTitle(_translate("SettingsDialog", "Deno"))
-        self.checkBox_18.setToolTip(_translate("SettingsDialog", "The system\'s Deno will be used, if available.\n"
-"If you encounter errors, make sure that yt-dlp is compatible with your version of Deno."))
-        self.checkBox_18.setText(_translate("SettingsDialog", "Prefer system Deno"))
-        self.pushButton_3.setToolTip(_translate("SettingsDialog", "This will not remove the system version of Deno - only the built-in version."))
-        self.pushButton_3.setText(_translate("SettingsDialog", "Remove from device"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), _translate("SettingsDialog", "Tools"))
+        self.checkBox_18.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "The system's Deno will be used, if available.\n"
+                "If you encounter errors, make sure that yt-dlp is compatible with your version of Deno.",
+            )
+        )
+        self.checkBox_18.setText(_translate("SettingsDialog", "Prefer system Deno*"))
+        self.pushButton_3.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "This will not remove the system version of Deno - only the built-in version.",
+            )
+        )
+        self.pushButton_3.setText(_translate("SettingsDialog", "Remove from device*"))
+        self.tabWidget.setTabText(
+            self.tabWidget.indexOf(self.tab_3), _translate("SettingsDialog", "Tools")
+        )
         self.groupBox_12.setTitle(_translate("SettingsDialog", "AudD API"))
-        self.label_4.setText(_translate("SettingsDialog", "Token"))
-        self.lineEdit.setToolTip(_translate("SettingsDialog", "To get more than 10 recognitions, obtain a token from the AudD API dashboard.\n"
-"Alternatively, please wait; recognitions should be restored shortly."))
-        self.lineEdit.setPlaceholderText(_translate("SettingsDialog", "Enter your AudD token here"))
+        self.label_4.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "To get more than 10 recognitions, obtain a token from the AudD API dashboard.\n"
+                "Alternatively, please wait; recognitions should be restored shortly.",
+            )
+        )
+        self.label_4.setText(_translate("SettingsDialog", "Token*"))
+        self.lineEdit.setPlaceholderText(
+            _translate("SettingsDialog", "Enter your AudD token here")
+        )
         self.label_5.setText(_translate("SettingsDialog", "Recording lenght"))
         self.label_6.setText(_translate("SettingsDialog", "1s"))
         self.groupBox_11.setTitle(_translate("SettingsDialog", "Shazam API"))
         self.label_7.setText(_translate("SettingsDialog", "Recording lenght"))
         self.label_8.setText(_translate("SettingsDialog", "1s"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_4), _translate("SettingsDialog", "Music recognition"))
+        self.tabWidget.setTabText(
+            self.tabWidget.indexOf(self.tab_4),
+            _translate("SettingsDialog", "Music recognition"),
+        )
         self.groupBox_9.setTitle(_translate("SettingsDialog", "Misc"))
-        self.checkBox_12.setText(_translate("SettingsDialog", "Check for updates at startup"))
-        self.checkBox_19.setToolTip(_translate("SettingsDialog", "Allows navigation to or entry of any URL (not recommended)."))
-        self.checkBox_19.setText(_translate("SettingsDialog", "Disable navigation restrictions"))
-        self.checkBox_20.setToolTip(_translate("SettingsDialog", "<html><head/><body><p>Try turning it off if something seems broken.</p><p><span style=\" font-style:italic;\">Uses the Disconnect tracker list (disconnect.me).</span></p></body></html>"))
-        self.checkBox_20.setText(_translate("SettingsDialog", "Block Google trackers"))
-        self.pushButton_5.setToolTip(_translate("SettingsDialog", "We recommend attaching the `app.log` file from this folder to your bug report on GitHub."))
-        self.pushButton_5.setText(_translate("SettingsDialog", "Logs folder"))
-        self.pushButton_6.setToolTip(_translate("SettingsDialog", "Drag and drop the `.js` files (scripts) that should run on YT Music and/or other pages into this folder.\n"
-"You can write them yourself or get them from sites like Greasy Fork."))
-        self.pushButton_6.setText(_translate("SettingsDialog", "Plugins folder"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_5), _translate("SettingsDialog", "Advanced"))
+        self.checkBox_12.setText(
+            _translate("SettingsDialog", "Check for updates at startup")
+        )
+        self.checkBox_19.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "Allows navigation to or entry of any URL (not recommended).",
+            )
+        )
+        self.checkBox_19.setText(
+            _translate("SettingsDialog", "Disable navigation restrictions*")
+        )
+        self.checkBox_20.setToolTip(
+            _translate(
+                "SettingsDialog",
+                '<html><head/><body><p>Try turning it off if something seems broken.</p><p><span style=" font-style:italic;">Uses the Disconnect tracker list (disconnect.me).</span></p></body></html>',
+            )
+        )
+        self.checkBox_20.setText(_translate("SettingsDialog", "Block Google trackers*"))
+        self.pushButton_5.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "We recommend attaching the `app.log` file from this folder to your bug report on GitHub.",
+            )
+        )
+        self.pushButton_5.setText(_translate("SettingsDialog", "Logs folder*"))
+        self.pushButton_6.setToolTip(
+            _translate(
+                "SettingsDialog",
+                "Drag and drop the `.js` files (scripts) that should run on YT Music and/or other pages into this folder.\n"
+                "You can write them yourself or get them from sites like Greasy Fork.",
+            )
+        )
+        self.pushButton_6.setText(_translate("SettingsDialog", "Plugins folder*"))
+        self.tabWidget.setTabText(
+            self.tabWidget.indexOf(self.tab_5), _translate("SettingsDialog", "Advanced")
+        )

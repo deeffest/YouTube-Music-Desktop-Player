@@ -41,10 +41,14 @@ class Ui_MainWindow(object):
         self.reload_tbutton.setFocusPolicy(QtCore.Qt.NoFocus)
         self.reload_tbutton.setObjectName("reload_tbutton")
         self.toolbar_layout.addWidget(self.reload_tbutton)
-        spacerItem = QtWidgets.QSpacerItem(6, 0, QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Minimum)
+        spacerItem = QtWidgets.QSpacerItem(
+            6, 0, QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Minimum
+        )
         self.toolbar_layout.addItem(spacerItem)
         self.url_label = BodyLabel(self.ToolBar)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Preferred)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Preferred
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.url_label.sizePolicy().hasHeightForWidth())
@@ -53,7 +57,9 @@ class Ui_MainWindow(object):
         self.url_label.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
         self.url_label.setObjectName("url_label")
         self.toolbar_layout.addWidget(self.url_label)
-        spacerItem1 = QtWidgets.QSpacerItem(6, 0, QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Minimum)
+        spacerItem1 = QtWidgets.QSpacerItem(
+            6, 0, QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Minimum
+        )
         self.toolbar_layout.addItem(spacerItem1)
         self.download_ddtbutton = TransparentDropDownToolButton(self.ToolBar)
         self.download_ddtbutton.setFocusPolicy(QtCore.Qt.NoFocus)
@@ -83,7 +89,9 @@ class Ui_MainWindow(object):
         self.verticalLayout.addWidget(self.ToolBar)
         self.MainLayout = QtWidgets.QHBoxLayout()
         self.MainLayout.setObjectName("MainLayout")
-        spacerItem2 = QtWidgets.QSpacerItem(0, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        spacerItem2 = QtWidgets.QSpacerItem(
+            0, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding
+        )
         self.MainLayout.addItem(spacerItem2)
         self.verticalLayout.addLayout(self.MainLayout)
         MainWindow.setCentralWidget(self.centralwidget)
@@ -93,13 +101,20 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "YouTube Music Desktop Player"))
+        MainWindow.setWindowTitle(
+            _translate("MainWindow", "YouTube Music Desktop Player")
+        )
         self.back_tbutton.setToolTip(_translate("MainWindow", "Back"))
         self.forward_tbutton.setToolTip(_translate("MainWindow", "Forward"))
         self.reload_tbutton.setToolTip(_translate("MainWindow", "Reload"))
-        self.url_label.setToolTip(_translate("MainWindow", "• Left Click: Open the \"Enter URL\" dialog.\n"
-"• Middle Click: Load the home page.\n"
-"• Right Click: Show the context menu."))
+        self.url_label.setToolTip(
+            _translate(
+                "MainWindow",
+                '• Left Click: Open the "Enter URL" dialog.\n'
+                "• Middle Click: Load the home page.\n"
+                "• Right Click: Show the context menu.",
+            )
+        )
         self.url_label.setText(_translate("MainWindow", "music.youtube.com"))
         self.download_ddtbutton.setToolTip(_translate("MainWindow", "Download"))
         self.lyrics_tbutton.setToolTip(_translate("MainWindow", "Lyrics..."))
@@ -107,4 +122,11 @@ class Ui_MainWindow(object):
         self.settings_ddtbutton.setToolTip(_translate("MainWindow", "Settings..."))
         self.plugins_ddtbutton.setToolTip(_translate("MainWindow", "Plugins"))
         self.see_more_ddtbutton.setToolTip(_translate("MainWindow", "See more"))
-from qfluentwidgets5 import BodyLabel, TransparentDropDownToolButton, TransparentToolButton, TransparentToolButtonWithMenu
+
+
+from qfluentwidgets5 import (
+    BodyLabel,
+    TransparentDropDownToolButton,
+    TransparentToolButton,
+    TransparentToolButtonWithMenu,
+)

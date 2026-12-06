@@ -60,6 +60,7 @@ class SettingsDialog(QDialog, Ui_SettingsDialog):
         if not QSystemTrayIcon.isSystemTrayAvailable():
             self.checkBox_10.setEnabled(False)
             self.checkBox_10.setToolTip("System tray is not available.")
+            self.checkBox_10.setText(self.checkBox_10.text() + "*")
         self.checkBox_11.setChecked(self.window.discord_rpc_setting)
         self.checkBox_13.setChecked(self.window.hotkey_playback_control_setting)
         self.checkBox_8.setChecked(self.window.fullscreen_mode_support_setting)
@@ -86,6 +87,7 @@ class SettingsDialog(QDialog, Ui_SettingsDialog):
         else:
             self.checkBox_6.setEnabled(False)
             self.checkBox_6.setToolTip("Not available for the system yt-dlp.")
+            self.checkBox_6.setText(self.checkBox_6.text() + "*")
         self.checkBox_17.setChecked(self.window.embed_metadata_setting)
         self.comboBox_3.setCurrentIndex(
             1
@@ -167,6 +169,7 @@ class SettingsDialog(QDialog, Ui_SettingsDialog):
         if not platform.system() == "Windows":
             self.checkBox_14.setEnabled(False)
             self.checkBox_14.setToolTip("Works only on Windows.")
+            self.checkBox_14.setText(self.checkBox_14.text() + "*")
         self.checkBox_16.setChecked(self.window.prefer_system_ytdlp_setting)
         self.checkBox_12.setChecked(self.window.check_for_updates_at_startup_setting)
         self.checkBox_19.setChecked(self.window.disable_navigation_restrictions_setting)

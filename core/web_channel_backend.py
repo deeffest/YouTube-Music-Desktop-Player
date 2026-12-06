@@ -11,12 +11,15 @@ class WebChannelBackend(QObject):
         super().__init__(parent)
         self.window: "MainWindow" = parent
 
-    @pyqtSlot(str, str, str, str, int)
-    def song_info_changed(self, title, artist, artwork, video_id, duration):
+    @pyqtSlot(str, str, str, str, str, int)
+    def song_info_changed(
+        self, title, artist, artwork, video_id, playlist_id, duration
+    ):
         self.window.title = title
         self.window.artist = artist
         self.window.artwork = artwork
         self.window.video_id = video_id
+        self.window.playlist_id = playlist_id
         self.window.duration = duration
 
         is_empty = (
@@ -47,6 +50,7 @@ class WebChannelBackend(QObject):
         else:
             window_title = f"{self.window.title} - {self.window.display_name}"
             self.window.update_discord_rpc()
+            self.window.restore_playback_position()
             self.window.go_to_youtube_action.setEnabled(True)
             self.window.go_to_youtube_shortcut.setEnabled(True)
             self.window.musicbrainz_action.setEnabled(True)
@@ -80,6 +84,7 @@ class WebChannelBackend(QObject):
     def song_progress_changed(self, current_time):
         self.window.current_time = current_time
 
+        self.window.update_win_thumbnail_buttons_song_progress()
         if self.window.lyrics_dialog is not None:
             self.window.lyrics_dialog.sync_lyrics_to_time(current_time)
 
@@ -89,4 +94,6 @@ class WebChannelBackend(QObject):
             self.window.song_status = status
         else:
             self.window.song_status = "Indifferent"
+
+        self.window.update_win_thumbnail_buttons_song_status()
         self.window.update_system_tray_icon_song_status()

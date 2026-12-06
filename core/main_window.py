@@ -125,6 +125,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.duration = 0
         self.video_id = ""
         self.taskbar = None
+        self.playlist_id = ""
         self.current_url = None
         self.force_exit = False
         self.current_time = "0"
@@ -209,8 +210,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.settings_.setValue("save_last_win_geometry", 1)
         if self.settings_.value("open_last_url_at_startup") is None:
             self.settings_.setValue("open_last_url_at_startup", 1)
-        if self.settings_.value("last_url") is None:
-            self.settings_.setValue("last_url", self.default_home_url)
+        if self.settings_.value("last_video_id") is None:
+            self.settings_.setValue("last_video_id", "")
+        if self.settings_.value("last_playlist_id") is None:
+            self.settings_.setValue("last_playlist_id", "")
+        if self.settings_.value("last_time") is None:
+            self.settings_.setValue("last_time", 0.0)
         if self.settings_.value("fullscreen_mode_support") is None:
             self.settings_.setValue("fullscreen_mode_support", 1)
         if self.settings_.value("support_animated_scrolling") is None:
@@ -269,6 +274,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.settings_.setValue("invert_to_light_theme", 0)
         if self.settings_.value("clean_share_link") is None:
             self.settings_.setValue("clean_share_link", 1)
+        if self.settings_.value("performance_mode") is None:
+            self.settings_.setValue("performance_mode", 0)
+        if self.settings_.value("skip_disliked_songs") is None:
+            self.settings_.setValue("skip_disliked_songs", 0)
+        if self.settings_.value("sponsorblock") is None:
+            self.settings_.setValue("sponsorblock", 1)
         if self.settings_.value("win_thumbnail_buttons") is None:
             self.settings_.setValue(
                 "win_thumbnail_buttons", 1 if platform.system() == "Windows" else 0
@@ -352,6 +363,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.settings_.value("invert_to_light_theme")
         )
         self.clean_share_link_setting = int(self.settings_.value("clean_share_link"))
+        self.performance_mode_setting = int(self.settings_.value("performance_mode"))
+        self.skip_disliked_songs_setting = int(
+            self.settings_.value("skip_disliked_songs")
+        )
+        self.sponsorblock_setting = int(self.settings_.value("sponsorblock"))
         self.win_thumbnail_buttons_setting = int(
             self.settings_.value("win_thumbnail_buttons")
         )
@@ -505,12 +521,22 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.webview.urlChanged.connect(self.on_url_changed)
         self.webview.loadProgress.connect(self.on_load_progress)
         self.webview.loadStarted.connect(self.on_load_started)
-        if self.open_last_url_at_startup_setting == 1 and is_valid_ytmusic_url(
-            self.last_url_setting
-        ):
-            self.webview.load(QUrl(self.last_url_setting))
-        else:
-            self.webview.setUrl(QUrl(self.default_home_url))
+
+        self.pending_seek = None
+        start_url = self.default_home_url
+        if self.open_last_url_at_startup_setting == 1:
+            video_id = self.settings_.value("last_video_id")
+            if video_id:
+                start_url = f"https://music.youtube.com/watch?v={quote(video_id)}"
+                playlist_id = self.settings_.value("last_playlist_id")
+                if playlist_id:
+                    start_url += f"&list={quote(playlist_id)}"
+                last_time = int(float(self.settings_.value("last_time")))
+                if last_time > 0:
+                    start_url += f"&t={last_time}"
+                self.pending_seek = video_id
+        self.webview.load(QUrl(start_url))
+
         if self.save_last_zoom_factor_setting == 1:
             self.webview.setZoomFactor(self.last_zoom_factor_setting)
 
@@ -699,6 +725,27 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.clean_share_link_action.setCheckable(True)
         self.clean_share_link_action.setChecked(bool(self.clean_share_link_setting))
 
+        self.performance_mode_action = Action("Performance mode")
+        self.performance_mode_action.setIcon(
+            QIcon(f"{self.icon_folder}/performance_mode.png")
+        )
+        self.performance_mode_action.setCheckable(True)
+        self.performance_mode_action.setChecked(bool(self.performance_mode_setting))
+
+        self.skip_disliked_songs_action = Action("Skip disliked songs")
+        self.skip_disliked_songs_action.setIcon(
+            QIcon(f"{self.icon_folder}/skip_disliked_songs.png")
+        )
+        self.skip_disliked_songs_action.setCheckable(True)
+        self.skip_disliked_songs_action.setChecked(
+            bool(self.skip_disliked_songs_setting)
+        )
+
+        self.sponsorblock_action = Action("SponsorBlock")
+        self.sponsorblock_action.setIcon(QIcon(f"{self.icon_folder}/sponsorblock.png"))
+        self.sponsorblock_action.setCheckable(True)
+        self.sponsorblock_action.setChecked(bool(self.sponsorblock_setting))
+
     def create_submenus(self):
         self.search_on_menu = self.create_search_on_menu()
 
@@ -722,6 +769,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.plugins_menu.addAction(self.im_not_a_kid_action)
         self.plugins_menu.addAction(self.invert_to_light_theme_action)
         self.plugins_menu.addAction(self.clean_share_link_action)
+        self.plugins_menu.addAction(self.performance_mode_action)
+        self.plugins_menu.addAction(self.skip_disliked_songs_action)
+        self.plugins_menu.addAction(self.sponsorblock_action)
 
         self.about_menu = self.create_about_menu()
 
@@ -1100,6 +1150,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def recognize_music(self, service):
         self.audd_action.setEnabled(False)
         self.audd_shortcut.setEnabled(False)
+        self.shazam_action.setEnabled(False)
+        self.shazam_shortcut.setEnabled(False)
 
         if service == "AudD":
             duration = self.audd_recording_lenght_setting
@@ -1360,6 +1412,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.toggle_script("invert_to_light_theme.js", True)
         if self.clean_share_link_setting == 1:
             self.toggle_script("clean_share_link.js", True)
+        if self.performance_mode_setting == 1:
+            self.toggle_script("performance_mode.js", True)
+        if self.skip_disliked_songs_setting == 1:
+            self.toggle_script("skip_disliked_songs.js", True)
+        if self.sponsorblock_setting == 1:
+            self.toggle_script("sponsorblock.js", True)
 
     def activate_custom_plugins(self):
         plugin_locations = [
@@ -1527,9 +1585,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def on_url_changed(self, url):
         self.current_url = url.toString()
         self.update_url_label(self.current_url)
-
-        if is_valid_ytmusic_url(self.current_url):
-            self.settings_.setValue("last_url", self.current_url)
 
         can_go_back = self.webview.history().canGoBack()
         can_go_forward = self.webview.history().canGoForward()
@@ -2159,6 +2214,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def load_url(self, url):
         self.webview.load(QUrl(url))
 
+    def restore_playback_position(self):
+        if self.pending_seek is None:
+            return
+        self.pending_seek = None
+
     def bug_report(self):
         open_url(f"https://github.com/{self.author}/{self.name}/issues")
 
@@ -2196,6 +2256,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.webpage.triggerAction(QWebEnginePage.WebAction.SelectAll)
 
     def save_settings(self):
+        if self.pending_seek is None:
+            self.settings_.setValue("last_video_id", self.video_id)
+            self.settings_.setValue("last_playlist_id", self.playlist_id)
+            self.settings_.setValue("last_time", self.current_time)
         if self.save_last_win_geometry_setting == 1:
             if self.isMaximized():
                 self.settings_.setValue("maximized_state_setting", 1)
@@ -2228,6 +2292,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         )
         self.settings_.setValue(
             "clean_share_link", int(self.clean_share_link_action.isChecked())
+        )
+        self.settings_.setValue(
+            "performance_mode", int(self.performance_mode_action.isChecked())
+        )
+        self.settings_.setValue(
+            "skip_disliked_songs", int(self.skip_disliked_songs_action.isChecked())
+        )
+        self.settings_.setValue(
+            "sponsorblock", int(self.sponsorblock_action.isChecked())
         )
 
     def show_window(self, last_win_geo=None, maximized_state=None):

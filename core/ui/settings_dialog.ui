@@ -72,7 +72,7 @@
                 <enum>Qt::NoFocus</enum>
                </property>
                <property name="text">
-                <string>Restore window geometry</string>
+                <string>Restore window state</string>
                </property>
               </widget>
              </item>
@@ -82,7 +82,7 @@
                 <enum>Qt::NoFocus</enum>
                </property>
                <property name="text">
-                <string>Restore last URL</string>
+                <string>Restore the last song played</string>
                </property>
               </widget>
              </item>
@@ -205,7 +205,7 @@
                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;• Ctrl + Shift + Space: Play/Pause.&lt;br/&gt;• Ctrl + Shift + Left: Previous.&lt;br/&gt;• Ctrl + Shift + Right: Next.&lt;br/&gt;• Ctrl + Shift + Up: Volume up.&lt;br/&gt;• Ctrl + Shift + Down: Volume down.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;It may not work on Wayland.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                </property>
                <property name="text">
-                <string>Global playback hotkeys</string>
+                <string>Global playback hotkeys*</string>
                </property>
               </widget>
              </item>
@@ -274,8 +274,11 @@
               <layout class="QHBoxLayout" name="horizontalLayout">
                <item>
                 <widget class="QLabel" name="label_2">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;• Auto: Automatic selection based on system.&lt;br/&gt;• Desktop: Native OpenGL implementation.&lt;br/&gt;• ANGLE: OpenGL over Direct3D.&lt;br/&gt;• Software: Software-based rendering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;ANGLE is recommended for Windows systems with graphics acceleration.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
                  <property name="text">
-                  <string>OpenGL backend</string>
+                  <string>OpenGL backend*</string>
                  </property>
                 </widget>
                </item>
@@ -289,9 +292,6 @@
                  </property>
                  <property name="focusPolicy">
                   <enum>Qt::NoFocus</enum>
-                 </property>
-                 <property name="toolTip">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;• Auto: Automatic selection based on system.&lt;br/&gt;• Desktop: Native OpenGL implementation.&lt;br/&gt;• ANGLE: OpenGL over Direct3D.&lt;br/&gt;• Software: Software-based rendering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;ANGLE is recommended for Windows systems with graphics acceleration.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                  </property>
                  <item>
                   <property name="text">
@@ -407,8 +407,11 @@
                  <property name="focusPolicy">
                   <enum>Qt::NoFocus</enum>
                  </property>
+                 <property name="toolTip">
+                  <string>All of these formats are provided by YouTube itself, so the audio is not transcoded.</string>
+                 </property>
                  <property name="text">
-                  <string>Format</string>
+                  <string>Format*</string>
                  </property>
                 </widget>
                </item>
@@ -422,9 +425,6 @@
                  </property>
                  <property name="focusPolicy">
                   <enum>Qt::NoFocus</enum>
-                 </property>
-                 <property name="toolTip">
-                  <string>All of these formats are provided by YouTube itself, so the audio is not transcoded.</string>
                  </property>
                  <item>
                   <property name="text">
@@ -486,11 +486,10 @@
                 <enum>Qt::NoFocus</enum>
                </property>
                <property name="toolTip">
-                <string>The system's yt-dlp will be used, if available.
-Make sure that the version of yt-dlp installed is 2025.11.12 or later.</string>
+                <string>The system's yt-dlp will be used, if available.</string>
                </property>
                <property name="text">
-                <string>Prefer system yt-dlp</string>
+                <string>Prefer system yt-dlp*</string>
                </property>
               </widget>
              </item>
@@ -503,7 +502,7 @@ Make sure that the version of yt-dlp installed is 2025.11.12 or later.</string>
                 <string>This will not remove the system version of yt-dlp - only the built-in version.</string>
                </property>
                <property name="text">
-                <string>Remove from device</string>
+                <string>Remove from device*</string>
                </property>
                <property name="autoDefault">
                 <bool>false</bool>
@@ -538,7 +537,7 @@ Make sure that the version of yt-dlp installed is 2025.11.12 or later.</string>
 If you encounter errors, make sure that yt-dlp is compatible with your version of FFmpeg.</string>
                </property>
                <property name="text">
-                <string>Prefer system FFmpeg</string>
+                <string>Prefer system FFmpeg*</string>
                </property>
               </widget>
              </item>
@@ -551,7 +550,7 @@ If you encounter errors, make sure that yt-dlp is compatible with your version o
                 <string>This will not remove the system version of FFmpeg - only the built-in version.</string>
                </property>
                <property name="text">
-                <string>Remove from device</string>
+                <string>Remove from device*</string>
                </property>
                <property name="autoDefault">
                 <bool>false</bool>
@@ -580,7 +579,7 @@ If you encounter errors, make sure that yt-dlp is compatible with your version o
 If you encounter errors, make sure that yt-dlp is compatible with your version of Deno.</string>
                </property>
                <property name="text">
-                <string>Prefer system Deno</string>
+                <string>Prefer system Deno*</string>
                </property>
               </widget>
              </item>
@@ -593,7 +592,7 @@ If you encounter errors, make sure that yt-dlp is compatible with your version o
                 <string>This will not remove the system version of Deno - only the built-in version.</string>
                </property>
                <property name="text">
-                <string>Remove from device</string>
+                <string>Remove from device*</string>
                </property>
                <property name="autoDefault">
                 <bool>false</bool>
@@ -652,8 +651,12 @@ If you encounter errors, make sure that yt-dlp is compatible with your version o
               <layout class="QHBoxLayout" name="horizontalLayout_5">
                <item>
                 <widget class="QLabel" name="label_4">
+                 <property name="toolTip">
+                  <string>To get more than 10 recognitions, obtain a token from the AudD API dashboard.
+Alternatively, please wait; recognitions should be restored shortly.</string>
+                 </property>
                  <property name="text">
-                  <string>Token</string>
+                  <string>Token*</string>
                  </property>
                 </widget>
                </item>
@@ -661,10 +664,6 @@ If you encounter errors, make sure that yt-dlp is compatible with your version o
                 <widget class="QLineEdit" name="lineEdit">
                  <property name="focusPolicy">
                   <enum>Qt::ClickFocus</enum>
-                 </property>
-                 <property name="toolTip">
-                  <string>To get more than 10 recognitions, obtain a token from the AudD API dashboard.
-Alternatively, please wait; recognitions should be restored shortly.</string>
                  </property>
                  <property name="placeholderText">
                   <string>Enter your AudD token here</string>
@@ -831,7 +830,7 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
                 <string>Allows navigation to or entry of any URL (not recommended).</string>
                </property>
                <property name="text">
-                <string>Disable navigation restrictions</string>
+                <string>Disable navigation restrictions*</string>
                </property>
               </widget>
              </item>
@@ -841,7 +840,7 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Try turning it off if something seems broken.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Uses the Disconnect tracker list (disconnect.me).&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                </property>
                <property name="text">
-                <string>Block Google trackers</string>
+                <string>Block Google trackers*</string>
                </property>
               </widget>
              </item>
@@ -856,7 +855,7 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
                   <string>We recommend attaching the `app.log` file from this folder to your bug report on GitHub.</string>
                  </property>
                  <property name="text">
-                  <string>Logs folder</string>
+                  <string>Logs folder*</string>
                  </property>
                 </widget>
                </item>
@@ -870,7 +869,7 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
 You can write them yourself or get them from sites like Greasy Fork.</string>
                  </property>
                  <property name="text">
-                  <string>Plugins folder</string>
+                  <string>Plugins folder*</string>
                  </property>
                 </widget>
                </item>

@@ -53,12 +53,13 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                 const link = document.querySelector(".ytp-title-link");
                 if (!link?.textContent.trim()) {
                     if (lastSongInfo.videoId !== "") {
-                        backend.song_info_changed("", "", "", "", 0);
+                        backend.song_info_changed("", "", "", "", "", 0);
                         lastSongInfo = {
                             title: "",
                             artist: "",
                             artwork: "",
                             videoId: "",
+                            playlistId: "",
                             duration: 0,
                         };
                     }
@@ -70,8 +71,8 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                     document.querySelector("ytmusic-player-bar")?.inst?.__data
                         ?.displayedMetadata?.bylineText?.[0]?.runs ?? [],
                 ).join(", ");
-                let artwork = getArtwork();                
-                
+                let artwork = getArtwork();
+
                 if (!title || !artist || !artwork) {
                     const m = navigator.mediaSession?.metadata;
                     if (m) {
@@ -81,9 +82,11 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                     }
                 }
 
-                const videoId = link?.href
-                    ? new URL(link.href).searchParams.get("v") || ""
-                    : "";
+                const linkParams = link?.href
+                    ? new URL(link.href).searchParams
+                    : null;
+                const videoId = linkParams?.get("v") || "";
+                const playlistId = linkParams?.get("list") || "";
                 const duration = Math.floor(
                     document.querySelector("video")?.duration || 0,
                 );
@@ -94,7 +97,8 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                     title !== lastSongInfo.title ||
                     artist !== lastSongInfo.artist ||
                     artwork !== lastSongInfo.artwork ||
-                    videoId !== lastSongInfo.videoId;
+                    videoId !== lastSongInfo.videoId ||
+                    playlistId !== lastSongInfo.playlistId;
                 if (!changed || isAdPlaying()) return;
 
                 backend.song_info_changed(
@@ -102,16 +106,18 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                     artist,
                     artwork,
                     videoId,
+                    playlistId,
                     duration,
                 );
-
                 lastSongInfo = {
                     title,
                     artist,
                     artwork,
                     videoId,
+                    playlistId,
                     duration,
                 };
+
                 updateSongStatus();
             }, DEBOUNCE_DELAY);
         };
