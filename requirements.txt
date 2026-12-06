@@ -1,6 +1,6 @@
 pynput==1.8.2
 pyqt5==5.15.11
-packaging==26.3
+packaging==26.4
 requests==2.34.2
 discord-rpc==7.0
 pyinstaller==6.19.0
@@ -9,5 +9,5 @@ pyqtwebengine==5.15.7
 comtypes==1.5.0; sys_platform=="win32"
 python-xlib==0.33; sys_platform=="linux"
 pyaudiowpatch==0.2.12.9; sys_platform=="win32"
-git+https://github.com/deeffest/PyQt-Fluent-Widgets.git@c64150c
-git+https://github.com/deeffest/PyQt-Frameless-Window.git@e088c5f
+git+https://github.com/deeffest/PyQt-Fluent-Widgets.git@76f8678
+git+https://github.com/deeffest/PyQt-Frameless-Window.git@6374c29
