@@ -1,4 +1,4 @@
-<img src="resources/icons/logo.png" width="128" height="128" alt="logo"/>
+<img src="resources/icons/logo.png" width="128" height="128"/>
 
 # YouTube Music Desktop Player
 Turns the [YouTube Music](https://music.youtube.com) site into a cross-platform desktop application for Windows and Linux using [QtWebEngine](https://wiki.qt.io/QtWebEngine).
@@ -19,16 +19,16 @@ Turns the [YouTube Music](https://music.youtube.com) site into a cross-platform 
 - Global playback hotkeys
 
 ## Plugins
-- Skip video ads
-- Audio-only mode
-- Non-stop music
-- Hide mini player
-- I'm not a kid!
-- Invert to light theme
-- Clean share link
-- Performance mode
-- Skip disliked songs
-- SponsorBlock
+- <img src="resources/icons/adblock.png" width="20" height="20"/> Skip video ads
+- <img src="resources/icons/audio_only.png" width="20" height="20"/> Audio-only mode
+- <img src="resources/icons/nonstop_music.png" width="20" height="20"/> Non-stop music
+- <img src="resources/icons/hide_mini_player.png" width="20" height="20"/> Hide mini player
+- <img src="resources/icons/im_not_a_kid.png" width="20" height="20"/> I'm not a kid!
+- <img src="resources/icons/invert_to_light_theme.png" width="20" height="20"/> Invert to light theme
+- <img src="resources/icons/clean_share_link.png" width="20" height="20"/> Clean share link
+- <img src="resources/icons/performance_mode.png" width="20" height="20"/> Performance mode
+- <img src="resources/icons/skip_disliked_songs.png" width="20" height="20"/> Skip disliked songs
+- <img src="resources/icons/sponsorblock.png" width="20" height="20"/> SponsorBlock
 
 or... add custom plugins! [Learn more](plugins/README.txt)
 
