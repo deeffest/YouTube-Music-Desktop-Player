@@ -3,7 +3,7 @@ import shutil
 import platform
 import subprocess
 
-VERSION = "1.30.2"
+VERSION = "1.31.0"
 APP_NAME = "YTMDPlayer"
 
 

@@ -26,6 +26,9 @@ Turns the [YouTube Music](https://music.youtube.com) site into a cross-platform 
 - I'm not a kid!
 - Invert to light theme
 - Clean share link
+- Performance mode
+- Skip disliked songs
+- SponsorBlock
 
 or... add custom plugins! [Learn more](plugins/README.txt)
 

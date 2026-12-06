@@ -2,7 +2,7 @@
 set -e
 
 SRC_DIR="$(pwd)"
-VERSION="1.30.2"
+VERSION="1.31.0"
 APP_NAME="YTMDPlayer"
 DESCRIPTION="Turns the YouTube Music site into a desktop application."
 MAINTAINER="deeffest"

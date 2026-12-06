@@ -8,8 +8,8 @@ from importlib import metadata
 
 try:
     from packaging.markers import default_environment
-    from packaging.requirements import InvalidRequirement, Requirement
     from packaging.version import InvalidVersion, Version
+    from packaging.requirements import InvalidRequirement, Requirement
 except ImportError:
     sys.exit("Missing 'packaging'. Install with: pip install packaging")
 

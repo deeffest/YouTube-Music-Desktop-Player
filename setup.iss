@@ -1,6 +1,6 @@
 #define AppShortName "YTMDPlayer"
 #define AppFullName  "YouTube Music Desktop Player"
-#define AppVersion   "1.30.2"
+#define AppVersion   "1.31.0"
 #define AppExeName   AppShortName + ".exe"
 #define AppIconRel   "_internal\resources\icons\icon.ico"
 #define DistDir      AppShortName + ".dist"

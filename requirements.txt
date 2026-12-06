@@ -1,11 +1,11 @@
 pynput==1.8.2
 pyside6==6.8.3
-packaging==26.3
+packaging==26.4
 requests==2.34.2
-discord-rpc==6.0
+discord-rpc==7.0
 pyinstaller==6.19.0
-shazamio_core==1.2.0
-comtypes==1.4.17; sys_platform=="win32"
+shazamio_core==2.0.0
+comtypes==1.5.0; sys_platform=="win32"
 python-xlib==0.33; sys_platform=="linux"
 pyaudiowpatch==0.2.12.9; sys_platform=="win32"
 git+https://github.com/deeffest/PyQt-Fluent-Widgets.git@7353ac2
