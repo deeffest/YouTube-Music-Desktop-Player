@@ -477,6 +477,11 @@ class Ui_SettingsDialog(object):
 
         self.verticalLayout_15.addWidget(self.checkBox_12)
 
+        self.checkBox_21 = QCheckBox(self.groupBox_9)
+        self.checkBox_21.setObjectName("checkBox_21")
+
+        self.verticalLayout_15.addWidget(self.checkBox_21)
+
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName("horizontalLayout")
         self.pushButton_5 = QPushButton(self.groupBox_9)
@@ -819,6 +824,11 @@ class Ui_SettingsDialog(object):
         # endif // QT_CONFIG(tooltip)
         self.checkBox_12.setText(
             QCoreApplication.translate("SettingsDialog", "Block Google trackers*", None)
+        )
+        self.checkBox_21.setText(
+            QCoreApplication.translate(
+                "SettingsDialog", "Identify as Google Chrome", None
+            )
         )
         # if QT_CONFIG(tooltip)
         self.pushButton_5.setToolTip(

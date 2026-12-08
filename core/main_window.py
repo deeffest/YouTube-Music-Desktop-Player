@@ -296,6 +296,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.settings_.setValue("block_google_trackers", 1)
         if self.settings_.value("shazam_recording_lenght") is None:
             self.settings_.setValue("shazam_recording_lenght", 5)
+        if self.settings_.value("identify_as_google_chrome") is None:
+            self.settings_.setValue("identify_as_google_chrome", 0)
 
         self.ad_blocker_setting = int(self.settings_.value("ad_blocker"))
         self.save_last_win_geometry_setting = int(
@@ -390,6 +392,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         )
         self.shazam_recording_lenght_setting = int(
             self.settings_.value("shazam_recording_lenght")
+        )
+        self.identify_as_google_chrome_setting = int(
+            self.settings_.value("identify_as_google_chrome")
         )
 
     def configure_window(self):
@@ -487,6 +492,16 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 f"{self.data_dir}/QtWebEngine/Default"
             )
             self.webprofile.setCachePath(f"{self.data_dir}/cache/QtWebEngine/Default")
+
+        if self.identify_as_google_chrome_setting == 1:
+            hints = self.webprofile.clientHints()
+            current_version = hints.fullVersion()
+            brands = {
+                "Chromium": current_version,
+                "Google Chrome": current_version,
+                "Not A;Brand": "99",
+            }
+            hints.setFullVersionList(brands)
 
         self.webinterceptor = WebEngineUrlRequestInterceptor(self)
         self.webprofile.setUrlRequestInterceptor(self.webinterceptor)

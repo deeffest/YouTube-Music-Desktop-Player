@@ -187,6 +187,7 @@ class SettingsDialog(QDialog, Ui_SettingsDialog):
         self.horizontalSlider_2.valueChanged.connect(
             lambda value: self.label_7.setText(f"{value}s")
         )
+        self.checkBox_21.setChecked(self.window.identify_as_google_chrome_setting)
 
     def save_settings(self):
         self.window.save_last_win_geometry_setting = int(self.checkBox.isChecked())
@@ -292,6 +293,13 @@ class SettingsDialog(QDialog, Ui_SettingsDialog):
         )
         self.window.settings_.setValue(
             "shazam_recording_lenght", self.window.shazam_recording_lenght_setting
+        )
+        self.window.identify_as_google_chrome_setting = int(
+            self.checkBox_21.isChecked()
+        )
+        self.window.settings_.setValue(
+            "identify_as_google_chrome",
+            self.window.identify_as_google_chrome_setting,
         )
 
         self.close()

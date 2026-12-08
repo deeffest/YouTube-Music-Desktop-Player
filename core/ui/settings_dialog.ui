@@ -760,6 +760,13 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
               </widget>
              </item>
              <item>
+              <widget class="QCheckBox" name="checkBox_21">
+               <property name="text">
+                <string>Identify as Google Chrome</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <layout class="QHBoxLayout" name="horizontalLayout">
                <item>
                 <widget class="QPushButton" name="pushButton_5">
