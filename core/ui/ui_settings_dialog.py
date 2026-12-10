@@ -825,9 +825,18 @@ class Ui_SettingsDialog(object):
         self.checkBox_12.setText(
             QCoreApplication.translate("SettingsDialog", "Block Google trackers*", None)
         )
+        # if QT_CONFIG(tooltip)
+        self.checkBox_21.setToolTip(
+            QCoreApplication.translate(
+                "SettingsDialog",
+                "Don't turn it on unless you know what you're doing and unless it's absolutely necessary.",
+                None,
+            )
+        )
+        # endif // QT_CONFIG(tooltip)
         self.checkBox_21.setText(
             QCoreApplication.translate(
-                "SettingsDialog", "Identify as Google Chrome", None
+                "SettingsDialog", "Identify as Google Chrome*", None
             )
         )
         # if QT_CONFIG(tooltip)

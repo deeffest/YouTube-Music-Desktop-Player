@@ -42,8 +42,40 @@
             .sort((a, b) => a[0] - b[0]);
     };
 
+    const getBar = () => {
+        const bar = document.querySelector(
+            "ytmusic-player-bar #progress-bar #progressContainer",
+        );
+        if (bar) return bar;
+
+        const input = document.querySelector(".ytMusicMiniPlayerProgressBar");
+        if (!input) return null;
+
+        let overlay = input.parentElement.querySelector(".sb-overlay");
+        if (overlay) return overlay;
+
+        overlay = document.createElement("div");
+        overlay.className = "sb-overlay";
+        Object.assign(overlay.style, {
+            position: "absolute",
+            pointerEvents: "none",
+            zIndex: "1",
+        });
+        input.after(overlay);
+
+        new ResizeObserver(() =>
+            Object.assign(overlay.style, {
+                left: `${input.offsetLeft}px`,
+                top: `${input.offsetTop}px`,
+                width: `${input.offsetWidth}px`,
+                height: `${input.offsetHeight}px`,
+            }),
+        ).observe(input);
+        return overlay;
+    };
+
     const render = () => {
-        const bar = document.querySelector("#progress-bar #progressContainer");
+        const bar = getBar();
         if (!bar) return;
 
         bar.querySelectorAll(".sb-segment").forEach((el) => el.remove());

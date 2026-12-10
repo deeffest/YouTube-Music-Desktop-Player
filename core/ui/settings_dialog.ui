@@ -761,8 +761,11 @@ Alternatively, please wait; recognitions should be restored shortly.</string>
              </item>
              <item>
               <widget class="QCheckBox" name="checkBox_21">
+               <property name="toolTip">
+                <string>Don't turn it on unless you know what you're doing and unless it's absolutely necessary.</string>
+               </property>
                <property name="text">
-                <string>Identify as Google Chrome</string>
+                <string>Identify as Google Chrome*</string>
                </property>
               </widget>
              </item>

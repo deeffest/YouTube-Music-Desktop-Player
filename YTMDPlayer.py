@@ -325,7 +325,7 @@ def main():
     if DEBUG:
         os.environ["QTWEBENGINE_REMOTE_DEBUGGING"] = str(find_free_port())
 
-    from PySide6 import QtWebEngineWidgets  # noqa: F401
+    from PySide6 import QtWebEngineWidgets
 
     app = SingletonApplication(sys.argv, UNIQUE_KEY)
     app.setApplicationName(SHORT_NAME)

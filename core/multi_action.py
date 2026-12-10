@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from PySide6.QtGui import QAction
 
-    class MultiAction(QAction): ...  # noqa: E701
+    class MultiAction(QAction): ...
 
 else:
 

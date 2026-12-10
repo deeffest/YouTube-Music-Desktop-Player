@@ -18,7 +18,11 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
             const bar =
                 document
                     .querySelector(".title.style-scope.ytmusic-player-bar")
-                    ?.textContent.trim() || "";
+                    ?.textContent.trim() ||
+                document
+                    .querySelector(".ytmusicTrackInfoTitle")
+                    ?.getAttribute("title") ||
+                "";
             const idx = bar.lastIndexOf(title);
             if (idx === -1) return title;
             return (
@@ -38,9 +42,35 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                 .filter(Boolean);
         };
 
+        const getArtistFromByline = (root) => {
+            if (!root) return [];
+            const list = [];
+            const walker = document.createTreeWalker(
+                root,
+                NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+            );
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                if (
+                    n.nodeType === Node.TEXT_NODE &&
+                    n.textContent.includes("•")
+                ) {
+                    const text = n.textContent
+                        .split("•")[0]
+                        .replace(/^[^\p{L}\p{N}]+/u, "")
+                        .trim();
+                    if (text) list.push(text);
+                    break;
+                }
+                if (n.nodeName === "A") list.push(n.textContent.trim());
+            }
+            return list;
+        };
+
         const getArtwork = () => {
-            const src = document.querySelector(
-                ".thumbnail-image-wrapper .image.style-scope.ytmusic-player-bar",
+            const src = (
+                document.querySelector(
+                    ".thumbnail-image-wrapper .image.style-scope.ytmusic-player-bar",
+                ) ?? document.querySelector(".ytmusicTrackInfoThumbnail")
             )?.src;
             return /w\d+-h\d+/.test(src)
                 ? src.replace(/w\d+-h\d+/, "w544-h544")
@@ -67,9 +97,18 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
                 }
 
                 let title = getTitle(link.textContent.trim());
-                let artist = getArtist(
-                    document.querySelector("ytmusic-player-bar")?.inst?.__data
-                        ?.displayedMetadata?.bylineText?.[0]?.runs ?? [],
+                const playerBar = document.querySelector("ytmusic-player-bar");
+                let artist = (
+                    playerBar
+                        ? getArtist(
+                              playerBar.inst?.__data?.displayedMetadata
+                                  ?.bylineText?.[0]?.runs ?? [],
+                          )
+                        : getArtistFromByline(
+                              document.querySelector(
+                                  ".ytMusicMiniPlayerHost .ytmusicTrackInfoByline",
+                              ),
+                          )
                 ).join(", ");
                 let artwork = getArtwork();
 
@@ -142,18 +181,38 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
             backend.song_progress_changed(e.target.currentTime.toFixed(2));
         };
 
+        const getLikeStatus = () => {
+            const likeButton = document.querySelector(
+                "ytmusic-player-bar #like-button-renderer",
+            );
+            if (likeButton) {
+                const status = likeButton.getAttribute("like-status");
+                return (
+                    status &&
+                    status.charAt(0).toUpperCase() +
+                        status.slice(1).toLowerCase()
+                );
+            }
+
+            const host = document.querySelector(".ytMusicMiniPlayerHost");
+            if (!host?.querySelector(".ytLikeButtonViewModelHost")) return;
+
+            const pressed = (cls) =>
+                host
+                    .querySelector(`.${cls} button`)
+                    ?.getAttribute("aria-pressed") === "true";
+
+            return pressed("ytLikeButtonViewModelHost")
+                ? "Like"
+                : pressed("ytDislikeButtonViewModelHost")
+                  ? "Dislike"
+                  : "Indifferent";
+        };
+
         const updateSongStatus = () => {
-            const likeButton = document.querySelector("#like-button-renderer");
-            if (!likeButton) return;
-
-            let likeStatus = likeButton.getAttribute("like-status");
-            if (!likeStatus || likeStatus === lastLikeStatus) return;
-
-            likeStatus =
-                likeStatus.charAt(0).toUpperCase() +
-                likeStatus.slice(1).toLowerCase();
-
-            if (isAdPlaying()) return;
+            const likeStatus = getLikeStatus();
+            if (!likeStatus || likeStatus === lastLikeStatus || isAdPlaying())
+                return;
             backend.song_status_changed(likeStatus);
             lastLikeStatus = likeStatus;
         };
@@ -168,6 +227,11 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
             updateSongInfo,
             { childList: true, subtree: true },
         );
+        observe(
+            document.querySelector(".ytMusicMiniPlayerLeftSection"),
+            updateSongInfo,
+            { childList: true, subtree: true },
+        );
         observe(document.querySelector("ytmusic-player"), updateSongState, {
             childList: true,
             subtree: true,
@@ -178,6 +242,15 @@ if (typeof qt !== "undefined" && qt.webChannelTransport) {
             ),
             updateSongStatus,
             { attributes: true, attributeFilter: ["like-status"] },
+        );
+        observe(
+            document.querySelector(".ytMusicMiniPlayerHost"),
+            updateSongStatus,
+            {
+                attributes: true,
+                attributeFilter: ["aria-pressed"],
+                subtree: true,
+            },
         );
 
         const addVideoListeners = () => {
