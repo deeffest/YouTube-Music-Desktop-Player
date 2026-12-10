@@ -325,7 +325,7 @@ def main():
     if DEBUG:
         os.environ["QTWEBENGINE_REMOTE_DEBUGGING"] = str(find_free_port())
 
-    from PyQt5 import QtWebEngineWidgets  # noqa: F401
+    from PyQt5 import QtWebEngineWidgets
 
     app = SingletonApplication(
         sys.argv
@@ -388,7 +388,7 @@ def main():
 
 def check_glx():
     if "--child" in sys.argv:
-        app = QApplication([])  # noqa: F841
+        app = QApplication([])
         sys.exit(0)
 
     env = os.environ.copy()
