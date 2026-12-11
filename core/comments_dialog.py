@@ -84,14 +84,14 @@ class CommentsDialog(QDialog, Ui_CommentsDialog):
         self.verticalLayout.addWidget(self.webview)
 
     def create_actions(self):
-        self.reload_comments_action = Action("Reload comments")
-        self.reload_comments_action.setIcon(
+        self.refresh_comments_action = Action("Refresh comments")
+        self.refresh_comments_action.setIcon(
             recolor_icon(
                 f"{self.window.icon_folder}/reload.png",
                 self.window.light_theme_setting,
             )
         )
-        self.reload_comments_action.triggered.connect(self.reload_comments)
+        self.refresh_comments_action.triggered.connect(self.refresh_comments)
 
         self.cut_action = Action("Cut", shortcut="Ctrl+X")
         self.cut_action.setIcon(FIF.CUT.icon())
@@ -112,7 +112,7 @@ class CommentsDialog(QDialog, Ui_CommentsDialog):
         self.select_all_action = Action("Select all", shortcut="Ctrl+A")
         self.select_all_action.triggered.connect(self.select_all)
 
-    def reload_comments(self):
+    def refresh_comments(self):
         if self.splash_screen is None:
             self.show_splash_screen()
         self.webview.reload()
@@ -152,7 +152,7 @@ class CommentsDialog(QDialog, Ui_CommentsDialog):
 
     def create_context_menus(self):
         self.main_menu = RoundMenu()
-        self.main_menu.addAction(self.reload_comments_action)
+        self.main_menu.addAction(self.refresh_comments_action)
         self.main_menu.addSeparator()
         self.main_menu.addMenu(self.opacity_menu)
 

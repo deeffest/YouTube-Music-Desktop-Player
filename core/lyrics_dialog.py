@@ -60,7 +60,6 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
         self.labels = []
         self.current_index = -1
         self.is_lyrics_loading = True
-        self.main_menu.setActionVisible(self.reload_lyrics_action, False)
         self.save_lyrics_as_action.setEnabled(False)
 
         while self.verticalLayout_4.count():
@@ -120,7 +119,6 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
 
     def on_load_lyrics_error(self, msg):
         self.is_lyrics_loading = False
-        self.main_menu.setActionVisible(self.reload_lyrics_action, True)
 
         self.verticalLayout_4.addWidget(self.create_label(msg, "red"))
 
@@ -129,14 +127,14 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
             self.splash_screen.hide()
 
     def create_actions(self):
-        self.reload_lyrics_action = Action("Reload lyrics")
-        self.reload_lyrics_action.setIcon(
+        self.refresh_lyrics_action = Action("Refresh lyrics")
+        self.refresh_lyrics_action.setIcon(
             recolor_icon(
                 f"{self.window.icon_folder}/reload.png",
                 self.window.light_theme_setting,
             )
         )
-        self.reload_lyrics_action.triggered.connect(self.load_lyrics)
+        self.refresh_lyrics_action.triggered.connect(self.load_lyrics)
 
         self.save_lyrics_as_action = Action("Save lyrics as...")
         self.save_lyrics_as_action.setIcon(
@@ -204,8 +202,7 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
 
     def create_context_menus(self):
         self.main_menu = RoundMenu()
-        self.main_menu.addAction(self.reload_lyrics_action)
-        self.main_menu.setActionVisible(self.reload_lyrics_action, False)
+        self.main_menu.addAction(self.refresh_lyrics_action)
         self.main_menu.addSeparator()
         self.main_menu.addAction(self.save_lyrics_as_action)
         self.main_menu.addMenu(self.opacity_menu)
