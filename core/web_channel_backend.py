@@ -11,12 +11,15 @@ class WebChannelBackend(QObject):
         super().__init__(parent)
         self.window: "MainWindow" = parent
 
-    @Slot(str, str, str, str, int)
-    def song_info_changed(self, title, artist, artwork, video_id, duration):
+    @Slot(str, str, str, str, str, int)
+    def song_info_changed(
+        self, title, artist, artwork, video_id, playlist_id, duration
+    ):
         self.window.title = title
         self.window.artist = artist
         self.window.artwork = artwork
         self.window.video_id = video_id
+        self.window.playlist_id = playlist_id
         self.window.duration = duration
 
         is_empty = (
@@ -47,6 +50,7 @@ class WebChannelBackend(QObject):
         else:
             window_title = f"{self.window.title} - {self.window.display_name}"
             self.window.update_discord_rpc()
+            self.window.restore_playback_position()
             self.window.go_to_youtube_action.setEnabled(True)
             self.window.go_to_youtube_shortcut.setEnabled(True)
             self.window.musicbrainz_action.setEnabled(True)

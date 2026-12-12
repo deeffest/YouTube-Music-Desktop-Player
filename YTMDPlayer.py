@@ -12,7 +12,7 @@ from core.application import SingletonApplication
 NAME = "Youtube-Music-Desktop-Player"
 DISPLAY_NAME = "YouTube Music Desktop Player"
 SHORT_NAME = "YTMDPlayer"
-VERSION = "1.30.2"
+VERSION = "1.31.0"
 AUTHOR = "deeffest"
 WEBSITE = "deeffest.pythonanywhere.com"
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -325,7 +325,7 @@ def main():
     if DEBUG:
         os.environ["QTWEBENGINE_REMOTE_DEBUGGING"] = str(find_free_port())
 
-    from PySide6 import QtWebEngineWidgets  # noqa: F401
+    from PySide6 import QtWebEngineWidgets
 
     app = SingletonApplication(sys.argv, UNIQUE_KEY)
     app.setApplicationName(SHORT_NAME)

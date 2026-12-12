@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 from PySide6.QtGui import QIcon
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import QDialog, QLabel, QFileDialog
-from qfluentwidgets6 import SplashScreen, Action, RoundMenu
+from qfluentwidgets6 import SplashScreen, Action, RoundMenu, CheckableMenu
 
 from core.helpers import recolor_icon, open_url
 from core.lyrics_loader import LoadLyricsThread
@@ -31,6 +31,7 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
         self.configure_window()
         self.configure_ui_elements()
         self.create_actions()
+        self.create_submenus()
         self.create_context_menus()
         self.load_lyrics()
 
@@ -58,7 +59,6 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
         self.labels = []
         self.current_index = -1
         self.is_lyrics_loading = True
-        self.main_menu.setActionVisible(self.reload_lyrics_action, False)
         self.save_lyrics_as_action.setEnabled(False)
 
         while self.verticalLayout_4.count():
@@ -118,7 +118,6 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
 
     def on_load_lyrics_error(self, msg):
         self.is_lyrics_loading = False
-        self.main_menu.setActionVisible(self.reload_lyrics_action, True)
 
         self.verticalLayout_4.addWidget(self.create_label(msg, "red"))
 
@@ -127,14 +126,14 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
             self.splash_screen.hide()
 
     def create_actions(self):
-        self.reload_lyrics_action = Action("Reload lyrics")
-        self.reload_lyrics_action.setIcon(
+        self.refresh_lyrics_action = Action("Refresh lyrics")
+        self.refresh_lyrics_action.setIcon(
             recolor_icon(
                 f"{self.window.icon_folder}/reload.png",
                 self.window.light_theme_setting,
             )
         )
-        self.reload_lyrics_action.triggered.connect(self.load_lyrics)
+        self.refresh_lyrics_action.triggered.connect(self.load_lyrics)
 
         self.save_lyrics_as_action = Action("Save lyrics as...")
         self.save_lyrics_as_action.setIcon(
@@ -153,6 +152,24 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
         self.powered_by_lrclib_action.triggered.connect(
             lambda: open_url("https://lrclib.net")
         )
+
+    def create_submenus(self):
+        self.opacity_menu = CheckableMenu("Opacity")
+        self.opacity_actions = {}
+        for i in range(50, 101, 5):
+            action = Action(f"{i}%")
+            action.setCheckable(True)
+            action.setChecked(i == self.window.lyrics_dialog_opacity_setting)
+            action.triggered.connect(lambda checked, value=i: self.set_opacity(value))
+            self.opacity_menu.addAction(action)
+            self.opacity_actions[i] = action
+
+    def set_opacity(self, value):
+        self.window.lyrics_dialog_opacity_setting = value
+        self.window.settings_.setValue("lyrics_dialog_opacity", value)
+        self.setWindowOpacity(value / 100)
+        for i, action in self.opacity_actions.items():
+            action.setChecked(i == value)
 
     def save_lyrics_as(self):
         if not self.lines:
@@ -184,10 +201,10 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
 
     def create_context_menus(self):
         self.main_menu = RoundMenu()
-        self.main_menu.addAction(self.reload_lyrics_action)
-        self.main_menu.setActionVisible(self.reload_lyrics_action, False)
+        self.main_menu.addAction(self.refresh_lyrics_action)
         self.main_menu.addSeparator()
         self.main_menu.addAction(self.save_lyrics_as_action)
+        self.main_menu.addMenu(self.opacity_menu)
         self.main_menu.addAction(self.powered_by_lrclib_action)
 
     def sync_lyrics_to_time(self, current_time):
@@ -246,8 +263,6 @@ class LyricsDialog(QDialog, Ui_LyricsDialog):
         new_value = min(100, max(50, current + delta))
 
         if new_value != current:
-            self.window.lyrics_dialog_opacity_setting = new_value
-            self.window.settings_.setValue("lyrics_dialog_opacity", new_value)
-            self.setWindowOpacity(new_value / 100)
+            self.set_opacity(new_value)
 
         event.accept()
