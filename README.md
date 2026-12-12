@@ -39,12 +39,12 @@ Just download and extract ↓
 ### Linux
 [![Download .deb](https://img.shields.io/badge/Download%20for%20Ubuntu%20%2F%20Debian-.deb-blue?logo=ubuntu&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_deb)  
 [![Download .rpm](https://img.shields.io/badge/Download%20for%20Fedora%20%2F%20RHEL-.rpm-orange?logo=fedora&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_rpm)  
-[![Download .7z](https://img.shields.io/badge/Download%20Archive-.7z-lightgrey?logo=linux&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_tar_xz)
+[![Download .7z](https://img.shields.io/badge/Download%20Archive-.7z-lightgrey?logo=linux&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_linux_7z)
 
 <details>
 <summary>Qt5 builds (legacy)</summary>
 
-[![Download Qt5 .7z](https://img.shields.io/badge/Download%20Archive-Qt5.7z-lightgrey?logo=linux&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_qt5_tar_xz)
+[![Download Qt5 .7z](https://img.shields.io/badge/Download%20Archive-Qt5.7z-lightgrey?logo=linux&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_linux_qt5_7z)
 
 </details>
 
@@ -52,12 +52,12 @@ Just download and extract ↓
 
 ### Windows
 [![Download Setup.exe](https://img.shields.io/badge/Download%20Installer-Setup.exe-blue?logo=windows&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_setup_exe)  
-[![Download .7z](https://img.shields.io/badge/Download%20Archive-.7z-lightgrey?logo=windows&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_rar)
+[![Download .7z](https://img.shields.io/badge/Download%20Archive-.7z-lightgrey?logo=windows&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_win_7z)
 
 <details>
 <summary>Qt5 builds (legacy)</summary>
 
-[![Download Qt5 .7z](https://img.shields.io/badge/Download%20Archive-Qt5.7z-lightgrey?logo=windows&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_qt5_rar)
+[![Download Qt5 .7z](https://img.shields.io/badge/Download%20Archive-Qt5.7z-lightgrey?logo=windows&style=for-the-badge)](https://deeffest.pythonanywhere.com/ytmdplayer/latest_win_qt5_7z)
 
 </details>
 
