@@ -6,8 +6,9 @@ Turns the [YouTube Music](https://music.youtube.com) site into a cross-platform 
 <img src="https://img.shields.io/badge/PySide-6.8.3-00B16A"/> <img src="https://img.shields.io/badge/Python-3.12.10-00B16A"/> <img src="https://img.shields.io/badge/Platform-Win32%20|%20Linux-00B16A"/>
 
 ## Screenshots
-<img src="resources/images/screenshot1.png" width="100%"/>
-<img src="resources/images/screenshot2.png" width="100%"/>
+| Main Window | Main Window with Light Theme |
+|:---:|:---:|
+| <img src="resources/images/screenshot1.png" width="100%"/> | <img src="resources/images/screenshot2.png" width="100%"/> |
 
 ## Features
 - Built-in yt-dlp
